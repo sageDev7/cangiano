@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cangiano Abogados · Más de 30 Años de Experiencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#182850;--light-blue:#3a5a9e;--white:#ffffff;--gray:#333;--gray-light:#666;--bg-light:#f8f9fa
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--gray);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;height:120px;display:flex;align-items:center;justify-content:center;padding:0 4rem;transition:background .3s,box-shadow .3s;background:var(--white);box-shadow:0 2px 15px rgba(24,40,80,.1)}
+.navbar.scrolled{background:var(--white);box-shadow:0 2px 15px rgba(24,40,80,.15)}
+.nav-logo-img{height:84px;width:auto;position:absolute;left:calc(50% - 450px);opacity:0;transition:opacity .3s;margin-right:3rem}
+.navbar.scrolled .nav-logo-img{opacity:1}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--navy);text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--light-blue)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;position:absolute;right:2rem}
+.hamburger span{width:24px;height:2px;background:var(--navy);transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(24,40,80,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-nav.open{display:flex;opacity:1;pointer-events:auto}
+.mobile-nav a{color:var(--white);text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.mobile-nav a:hover{color:var(--light-blue)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 4rem;background:var(--white);overflow:hidden;text-align:center;margin-top:50px}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=1600&q=80') center/cover no-repeat;opacity:.08;z-index:0;mix-blend-mode:luminosity}
+.hero-content{position:relative;z-index:10;max-width:900px;margin:0 auto}
+.hero-logo{margin-bottom:2.5rem;margin-top:3rem}
+.hero-logo img{width:200px;height:auto;filter:drop-shadow(0 8px 25px rgba(24,40,80,.15))}
+.hero-brand-name{font-family:'Crimson Text',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:2rem;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+.hero-brand-name span{display:block;font-size:clamp(1.8rem,3.5vw,3.2rem);letter-spacing:.25em;font-weight:600}
+.hero-title{font-family:'Crimson Text',serif;font-size:clamp(1.8rem,4vw,3.5rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1rem;letter-spacing:.03em}
+.hero-title .light-blue{color:var(--light-blue)}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.3rem);font-weight:300;color:var(--gray);line-height:1.8;max-width:700px;margin:0 auto 3rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;padding:1.1rem 2.8rem;background:var(--navy);color:var(--white);text-decoration:none;font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:all .3s;border-radius:0}
+.hero-cta:hover{background:var(--light-blue);color:var(--white);transform:translateY(-3px);box-shadow:0 8px 25px rgba(24,40,80,.3)}
+.hero-cta i{font-size:1rem}
+
+/* STATS */
+.stats{background:var(--light-blue);color:var(--white);padding:4rem 4rem}
+.stats-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3rem}
+.stat-item{text-align:center}
+.stat-number{font-family:'Crimson Text',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--white);line-height:1;margin-bottom:.5rem}
+.stat-label{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+
+/* SECTION */
+.section{padding:6rem 4rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--light-blue);margin-bottom:.8rem}
+.section-title{font-family:'Crimson Text',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--navy);line-height:1.3;letter-spacing:.03em}
+.section-title.white{color:var(--white)}
+.section-title .light-blue{color:var(--light-blue)}
+
+/* SERVICIOS */
+.servicios{background:var(--bg-light);color:var(--navy);position:relative;overflow:hidden}
+.servicios-intro{max-width:800px;margin:0 auto 4rem;text-align:center;font-size:1rem;color:var(--gray);line-height:1.8;font-weight:300}
+.servicios-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;position:relative;z-index:2}
+.servicio-card{background:var(--white);padding:2.5rem 2rem;border:1px solid rgba(24,40,80,.1);transition:all .3s;position:relative;overflow:hidden}
+.servicio-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--light-blue);transform:scaleX(0);transition:transform .3s}
+.servicio-card:hover::before{transform:scaleX(1)}
+.servicio-card:hover{background:rgba(58,90,158,.02);border-color:var(--light-blue);transform:translateY(-5px);box-shadow:0 10px 30px rgba(24,40,80,.1)}
+.servicio-icon{width:55px;height:55px;background:var(--navy);color:var(--light-blue);display:flex;align-items:center;justify-content:center;border-radius:0;font-size:1.4rem;margin-bottom:1.5rem}
+.servicio-card h3{font-family:'Crimson Text',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:1rem;letter-spacing:.02em}
+.servicio-card p{font-size:.88rem;color:var(--gray);line-height:1.8;font-weight:300}
+
+/* ESPECIALIDADES */
+.especialidades{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+.especialidades::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1600&q=80') center/cover no-repeat;opacity:.08;z-index:0;mix-blend-mode:luminosity}
+.especialidades .section-header{position:relative;z-index:2}
+.especialidades-grid{max-width:900px;margin:0 auto;display:grid;gap:2rem;position:relative;z-index:2}
+.especialidad-item{background:rgba(58,90,158,.1);color:var(--white);padding:2rem 2.5rem;display:flex;align-items:flex-start;gap:1.5rem;border-left:4px solid var(--light-blue)}
+.especialidad-icon{width:50px;height:50px;background:var(--light-blue);color:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem}
+.especialidad-content h3{font-family:'Crimson Text',serif;font-size:1.3rem;font-weight:700;color:var(--light-blue);margin-bottom:.8rem;letter-spacing:.02em}
+.especialidad-content p{font-size:.9rem;color:rgba(255,255,255,.9);line-height:1.8;font-weight:300}
+
+/* TESTIMONIOS */
+.testimonios{background:var(--bg-light);position:relative}
+.testimonios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.testimonio-card{background:var(--white);color:var(--gray);padding:2.5rem 2rem;position:relative;border-left:4px solid var(--light-blue);transition:all .3s;border:1px solid rgba(24,40,80,.08)}
+.testimonio-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(24,40,80,.1)}
+.testimonio-quote{font-family:'Crimson Text',serif;font-size:4rem;color:var(--light-blue);line-height:1;margin-bottom:1rem;opacity:.3;font-weight:700}
+.testimonio-text{font-size:.9rem;color:var(--gray);line-height:1.8;margin-bottom:1.5rem;font-style:italic;font-weight:300}
+.testimonio-author{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+.testimonio-source{font-size:.75rem;color:var(--gray-light);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+
+/* INSTAGRAM */
+.instagram{background:var(--white)}
+.instagram-grid{max-width:1400px;margin:0 auto;display:flex;flex-direction:row;gap:2rem;align-items:flex-start;justify-content:center}
+.instagram-embed-wrap{width:100%;max-width:400px;flex:1}
+
+/* FAQ */
+.faq{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+.faq::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80') center/cover no-repeat;opacity:.05;z-index:0;mix-blend-mode:luminosity}
+.faq .section-header{position:relative;z-index:2}
+.faq-list{max-width:800px;margin:0 auto;position:relative;z-index:2}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:0}
+.faq-question{width:100%;background:none;border:none;color:var(--white);font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;text-align:center;padding:1.5rem 0;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:1.5rem;transition:color .3s;letter-spacing:.03em}
+.faq-question:hover{color:var(--light-blue)}
+.faq-question i{font-size:.7rem;color:var(--light-blue);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.85);text-align:center;font-weight:300}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:1.5rem}
+
+/* CONTACTO */
+.contacto{background:var(--bg-light)}
+.contacto-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contacto-info h3{font-family:'Crimson Text',serif;font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:1rem;letter-spacing:.03em}
+.contacto-info p{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:2rem;font-weight:300}
+.contacto-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contacto-detail-icon{width:42px;height:42px;background:var(--navy);color:var(--light-blue);display:flex;align-items:center;justify-content:center;border-radius:0;flex-shrink:0;font-size:.95rem}
+.contacto-detail-text h4{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--light-blue);margin-bottom:.3rem}
+.contacto-detail-text p{font-size:.88rem;color:var(--gray);font-weight:300}
+.contacto-detail-text a{color:var(--gray);text-decoration:none;transition:color .3s}
+.contacto-detail-text a:hover{color:var(--navy)}
+.form-title{font-family:'Crimson Text',serif;font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.form-subtitle{font-size:.88rem;color:var(--gray);margin-bottom:2rem;font-weight:300}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--light-blue);margin-bottom:.6rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.9rem 1.2rem;background:var(--white);border:1px solid rgba(24,40,80,.2);color:var(--gray);font-family:'Inter',sans-serif;font-size:.88rem;transition:all .3s;border-radius:0}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--light-blue);background:rgba(58,90,158,.02)}
+.form-group textarea{min-height:120px;resize:vertical}
+.btn-submit{width:100%;padding:1rem 2rem;background:var(--navy);color:var(--light-blue);border:none;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;border-radius:0}
+.btn-submit:hover{background:var(--light-blue);color:var(--white);transform:translateY(-2px);box-shadow:0 5px 15px rgba(24,40,80,.3)}
+
+/* MAPA */
+.mapa{width:100%;height:400px;background:var(--gray)}
+.mapa iframe{width:100%;height:100%;border:none;filter:grayscale(100%) brightness(.9) contrast(1.1)}
+
+/* FOOTER */
+.footer{background:var(--navy);color:var(--white);padding:4rem 4rem 2rem}
+.footer-grid{max-width:1200px;margin:0 auto 3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+.footer-logo{margin-bottom:1.5rem}
+.footer-logo img{width:140px;height:auto}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.8;font-weight:300}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--light-blue);margin-bottom:1.2rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.8rem}
+.footer-col ul li a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;transition:color .3s;font-weight:300}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-social{display:flex;gap:1rem;margin-top:1.5rem}
+.footer-social a{width:35px;height:35px;background:var(--light-blue);color:var(--white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.9rem;transition:all .3s;border-radius:0}
+.footer-social a:hover{background:var(--white);color:var(--navy);transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.6);font-weight:300;line-height:1.8}
+
+/* WHATSAPP BUTTON */
+.whatsapp-btn{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25d366;color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 15px rgba(37,211,102,.4);transition:all .3s;z-index:1000}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(37,211,102,.6)}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  .navbar{padding:0 2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:0 2rem;text-align:center}
+  .section{padding:4rem 2rem;text-align:center}
+  .stats{text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .servicios{text-align:center}
+  .servicios-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .servicio-card{text-align:center}
+  .servicio-icon{margin-left:auto;margin-right:auto}
+  .especialidad-item{flex-direction:column;align-items:center;text-align:center}
+  .especialidad-icon{margin-bottom:1rem}
+  .testimonios-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .instagram-grid{flex-wrap:wrap;justify-content:center}
+  .instagram-embed-wrap{max-width:350px}
+  .contacto-grid{grid-template-columns:1fr;text-align:center}
+  .contacto-detail{flex-direction:column;align-items:center;text-align:center}
+  .contacto-detail-text{text-align:center}
+  .footer{padding:3rem 2rem 2rem;text-align:center}
+  .footer-grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer-brand{text-align:center}
+  .footer-logo{margin-left:auto;margin-right:auto}
+  .footer-col{text-align:center}
+  .footer-col ul{text-align:center}
+  .footer-social{justify-content:center}
+}
+
+@media(max-width:600px){
+  *{text-align:center}
+  .navbar{height:96px;padding:0 1.5rem;justify-content:center}
+  .nav-logo-img{position:static;left:auto;height:78px;margin:0 auto;opacity:0}
+  .navbar.scrolled .nav-logo-img{position:static;left:auto;opacity:1}
+  .hamburger{right:1.5rem}
+  .hero{padding:0 1.5rem;text-align:center}
+  .hero-logo{text-align:center}
+  .hero-logo img{width:180px;margin:0 auto}
+  .hero-content{text-align:center}
+  .hero-title{text-align:center}
+  .hero-subtitle{text-align:center;margin-left:auto;margin-right:auto}
+  .hero-cta{margin:0 auto}
+  .section{padding:3rem 1.5rem;text-align:center}
+  .section-header{text-align:center}
+  .section-title{text-align:center}
+  .section-label{text-align:center}
+  .stats{padding:3rem 1.5rem;text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .stat-item{text-align:center}
+  .servicios{text-align:center}
+  .servicios-intro{text-align:center}
+  .servicios-grid{grid-template-columns:1fr;gap:1.5rem}
+  .servicio-card{text-align:center}
+  .servicio-icon{margin:0 auto 1.5rem}
+  .especialidades{text-align:center}
+  .especialidades-grid{text-align:center}
+  .especialidad-item{flex-direction:column;align-items:center;text-align:center}
+  .especialidad-content{text-align:center}
+  .testimonios{text-align:center}
+  .testimonios-grid{grid-template-columns:1fr;gap:1.5rem}
+  .testimonio-card{text-align:center;padding:2rem 1.5rem}
+  .testimonio-quote{font-size:3rem}
+  .instagram{text-align:center}
+  .instagram-grid{flex-direction:column;align-items:center;gap:1.5rem}
+  .instagram-embed-wrap{max-width:100%}
+  .faq{text-align:center}
+  .faq-question{font-size:.85rem;padding:1.2rem 0;flex-direction:column;gap:.8rem;text-align:center}
+  .faq-answer{text-align:center}
+  .contacto{text-align:center}
+  .contacto-grid{gap:2.5rem;text-align:center}
+  .contacto-info{text-align:center}
+  .contacto-info h3{text-align:center}
+  .contacto-info p{text-align:center}
+  .contacto-detail{flex-direction:column;align-items:center;text-align:center}
+  .contacto-detail-text{text-align:center}
+  .contacto-form{text-align:center}
+  .form-title{text-align:center}
+  .form-subtitle{text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .form-group{text-align:center}
+  .form-group label{text-align:center;display:block}
+  .form-group input,.form-group select,.form-group textarea{text-align:center}
+  .form-group input::placeholder,.form-group textarea::placeholder{text-align:center}
+  .footer{padding:2.5rem 1.5rem 1.5rem;text-align:center}
+  .footer-grid{text-align:center}
+  .footer-brand{text-align:center}
+  .footer-brand p{text-align:center}
+  .footer-logo{text-align:center;margin:0 auto}
+  .footer-col{text-align:center}
+  .footer-col h4{text-align:center}
+  .footer-col ul{text-align:center;list-style:none}
+  .footer-col ul li{text-align:center}
+  .footer-social{justify-content:center}
+  .footer-bottom{text-align:center}
+  .footer-bottom p{text-align:center}
+  .whatsapp-btn{width:50px;height:50px;font-size:1.5rem;bottom:20px;right:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <img src="./logo.png" alt="Cangiano Abogados" class="nav-logo-img">
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#servicios">Servicios</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#testimonios">Testimonios</a>
+  <a href="#instagram">Instagram</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="./logo.png" alt="Cangiano Abogados">
+    </div>
+    <div class="hero-brand-name">CANGIANO<br><span>ABOGADOS</span></div>
+    <p class="hero-subtitle">Continuación del Estudio Jurídico Achinelli & Cangiano. Brindamos asesoramiento legal integral con seriedad, compromiso y trayectoria comprobada.</p>
+    <a href="https://wa.me/5492665038105" target="_blank" class="hero-cta">
+      <i class="fab fa-whatsapp"></i>
+      Consulta Ahora
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Años de Trayectoria</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1000+</div>
+      <div class="stat-label">Casos Resueltos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10</div>
+      <div class="stat-label">Áreas del Derecho</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">97%</div>
+      <div class="stat-label">Clientes Satisfechos</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section servicios" id="servicios">
+  <div class="section-header">
+    <div class="section-label">Nuestros Servicios</div>
+    <h2 class="section-title">Áreas de Práctica Legal</h2>
+  </div>
+  <p class="servicios-intro">Ofrecemos asesoramiento jurídico integral en múltiples áreas del derecho, con la seriedad y profesionalismo que caracterizan nuestra trayectoria.</p>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-briefcase"></i></div>
+      <h3>Derecho Laboral</h3>
+      <p>Despidos, accidentes de trabajo, enfermedades inculpables, registración laboral, mobbing, reclamos ante ART.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-landmark"></i></div>
+      <h3>Derechos Reales</h3>
+      <p>Estudio de títulos, reivindicaciones, títulos supletorios, interdictos posesorios, división de condominio, desalojos.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-scroll"></i></div>
+      <h3>Derecho Sucesorio</h3>
+      <p>Sucesiones ab-intestato y testamentarias. Planificación de bienes y mediación familiar.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-building"></i></div>
+      <h3>Derecho Empresarial</h3>
+      <p>Asesoramiento integral de empresas, convenios obreros, presentaciones ante Ministerio de Trabajo, creación de sociedades SAS.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-mountain"></i></div>
+      <h3>Derecho Minero</h3>
+      <p>Asesoramiento integral de empresas mineras, concesiones, vacancia, presentaciones ante reparticiones públicas.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-file-contract"></i></div>
+      <h3>Derecho Contractual</h3>
+      <p>Elaboración de contratos, acciones por incumplimiento, cesión de derechos, fideicomisos.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-balance-scale-left"></i></div>
+      <h3>Concursos y Quiebras</h3>
+      <p>Verificación de créditos, presentaciones preventivas, asesoramiento en procesos concursales.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-car-crash"></i></div>
+      <h3>Responsabilidad Civil</h3>
+      <p>Accidentes de tránsito, rendición de cuentas, daños y perjuicios, responsabilidad civil del Estado.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Defensa del Consumidor</h3>
+      <p>Reclamos ante Defensa del Consumidor, protección de derechos colectivos, derecho ambiental.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="section especialidades" id="especialidades">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--light-blue)">Especialidades</div>
+    <h2 class="section-title white">Nuestra Expertise Profesional</h2>
+  </div>
+  <div class="especialidades-grid">
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-hard-hat"></i></div>
+      <div class="especialidad-content">
+        <h3>Derecho Laboral y ART</h3>
+        <p>Más de tres décadas defendiendo los derechos de trabajadores. Especialización en accidentes laborales, reclamos ante ART, despidos injustificados y conflictos laborales de alta complejidad.</p>
+      </div>
+    </div>
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-home"></i></div>
+      <div class="especialidad-content">
+        <h3>Derechos Reales Inmobiliarios</h3>
+        <p>Resolución de conflictos de propiedad, estudio de títulos, reivindicaciones y desalojos. Asesoramiento integral en operaciones inmobiliarias complejas.</p>
+      </div>
+    </div>
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-industry"></i></div>
+      <div class="especialidad-content">
+        <h3>Derecho Empresarial y Minero</h3>
+        <p>Experiencia comprobada en asesoramiento a empresas y emprendimientos mineros. Constitución de sociedades, convenios laborales y representación ante organismos públicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testimonios" id="testimonios">
+  <div class="section-header">
+    <div class="section-label">Casos Exitosos</div>
+    <h2 class="section-title">La Confianza de Nuestros Clientes</h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Excelente atención y profesionalismo. El Dr. Cangiano manejó mi caso laboral con total dedicación y logramos un resultado muy favorable.</p>
+      <div class="testimonio-author">Roberto Fernández</div>
+      <div class="testimonio-source">Reclamo Laboral</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">La experiencia y conocimiento del estudio fueron fundamentales para resolver mi sucesión. Muy recomendable por su seriedad.</p>
+      <div class="testimonio-author">María Gutiérrez</div>
+      <div class="testimonio-source">Sucesión Testamentaria</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Nos asesoraron en la creación de nuestra empresa minera y en todos los trámites necesarios. Profesionales de primer nivel.</p>
+      <div class="testimonio-author">Minera San Luis S.A.</div>
+      <div class="testimonio-source">Derecho Empresarial</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Gracias a su experiencia recuperé lo que me correspondía por mi accidente laboral. Muy agradecido por su compromiso.</p>
+      <div class="testimonio-author">Carlos Pérez</div>
+      <div class="testimonio-source">Accidente de Trabajo</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Resolvieron un conflicto inmobiliario complejo con eficiencia y profesionalismo. La trayectoria del estudio habla por sí sola.</p>
+      <div class="testimonio-author">Inmobiliaria del Centro</div>
+      <div class="testimonio-source">Derechos Reales</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Excelente asesoramiento en temas societarios. Son abogados con experiencia real en el campo empresarial.</p>
+      <div class="testimonio-author">Empresa Constructora SRL</div>
+      <div class="testimonio-source">Derecho Comercial</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section instagram" id="instagram">
+  <div class="section-header">
+    <div class="section-label">Seguinos</div>
+    <h2 class="section-title">En Instagram</h2>
+  </div>
+  <div class="instagram-grid">
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DTthFi5AcEY/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DTthFi5AcEY/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DTthFi5AcEY/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por CANGIANO - ABOGADOS (@cangianoabogados)</a></p></div></blockquote>
+    </div>
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/C2Qq8RtR0C0/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/C2Qq8RtR0C0/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/C2Qq8RtR0C0/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por CANGIANO - ABOGADOS (@cangianoabogados)</a></p></div></blockquote>
+    </div>
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/B_yY14Yhztc/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/B_yY14Yhztc/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/B_yY14Yhztc/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por CANGIANO - ABOGADOS (@cangianoabogados)</a></p></div></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--light-blue)">Preguntas Frecuentes</div>
+    <h2 class="section-title white">Dudas Comunes</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cuánto tiempo tengo para reclamar? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Los plazos varían según el tipo de reclamo. En derecho laboral generalmente tenés 2 años desde el despido. En accidentes de tránsito, el plazo puede extenderse hasta 3 años. Es fundamental actuar rápido para no perder tus derechos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cobro algo si no gano el caso? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">No. Trabajamos con pacto de honorarios, lo que significa que solo cobramos si ganamos tu caso. Nuestros honorarios se calculan sobre lo obtenido, sin costos iniciales para vos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Qué experiencia tiene el estudio? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Nuestro estudio cuenta con más de 30 años de trayectoria ininterrumpida. Somos continuadores del prestigioso Estudio Jurídico Achinelli & Cangiano, lo que nos respalda con décadas de experiencia en múltiples áreas del derecho.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Atienden consultas de toda la provincia? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Sí, atendemos casos en toda la provincia de San Luis y también podemos asesorar en casos de otras jurisdicciones según la materia. Tenemos experiencia trabajando con clientes de distintas localidades.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cómo los contacto? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Podés contactarnos por WhatsApp, teléfono, email o visitándonos en nuestra oficina en Belgrano 428, San Luis. También estamos en Instagram para consultas rápidas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section contacto" id="contacto">
+  <div class="section-header">
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">Consultanos</h2>
+  </div>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h3>Contactá con Nosotros</h3>
+      <p>Más de 30 años de experiencia nos respaldan. Contactanos para analizar tu caso.</p>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contacto-detail-text"><h4>WhatsApp</h4><p><a href="https://wa.me/5492665038105" target="_blank">+54 (266) 503-8105</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-phone"></i></div>
+        <div class="contacto-detail-text"><h4>Teléfono</h4><p><a href="tel:+542664438111">+54 (266) 443-8111</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contacto-detail-text"><h4>Email</h4><p><a href="mailto:hectorcangiano@gmail.com">hectorcangiano@gmail.com</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contacto-detail-text"><h4>Dirección</h4><p>Belgrano Nº 428<br>San Luis, Argentina</p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-instagram"></i></div>
+        <div class="contacto-detail-text"><h4>Instagram</h4><p><a href="https://www.instagram.com/cangianoabogados" target="_blank">@cangianoabogados</a></p></div>
+      </div>
+    </div>
+    <div class="contacto-form">
+      <h3 class="form-title">Enviá tu consulta</h3>
+      <p class="form-subtitle">Completá el formulario y nos pondremos en contacto</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+54 ..."></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Área de consulta</label>
+        <select>
+          <option value="" disabled selected>Seleccioná un área</option>
+          <option>Derecho Laboral</option>
+          <option>Derechos Reales</option>
+          <option>Derecho Sucesorio</option>
+          <option>Derecho Empresarial</option>
+          <option>Derecho Minero</option>
+          <option>Derecho Contractual</option>
+          <option>Concursos y Quiebras</option>
+          <option>Responsabilidad Civil</option>
+          <option>Defensa del Consumidor</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea placeholder="Contanos sobre tu consulta..."></textarea></div>
+      <button class="btn-submit">Enviar Consulta</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3397.988!2d-66.3344!3d-33.295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95d43950f2e72b45%3A0x426db2e3fae6c1d8!2sBelgrano%20428%2C%20San%20Luis!5e0!3m2!1ses!2sar!4v1735000000000!5m2!1ses!2sar" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./logo.png" alt="Cangiano Abogados"></div>
+      <p>Estudio Jurídico con más de 30 años de trayectoria. Continuación del prestigioso Estudio Achinelli & Cangiano. Defendemos tus derechos con profesionalismo y experiencia comprobada.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/5492665038105" target="_blank">WhatsApp</a></li>
+        <li><a href="tel:+542664438111">Teléfono</a></li>
+        <li><a href="mailto:hectorcangiano@gmail.com">Email</a></li>
+        <li><a href="https://www.instagram.com/cangianoabogados" target="_blank">Instagram</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/cangianoabogados" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5492665038105" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Cangiano Abogados · Estudio Jurídico<br>Desarrollado por <a href="https://instagram.com/sageedev" target="_blank" style="color:var(--light-blue)">@sageedev</a></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5492665038105" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileNav.classList.toggle('open')});
+function closeMobileNav(){hamburger.classList.remove('active');mobileNav.classList.remove('open')}
+document.querySelectorAll('.mobile-nav a').forEach(link=>{link.addEventListener('click',closeMobileNav)});
+function toggleFaq(btn){const item=btn.closest('.faq-item');const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open')}
+</script>
+</body>
+</html>
